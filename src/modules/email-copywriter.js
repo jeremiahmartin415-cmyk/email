@@ -110,29 +110,68 @@ function writeFlashSaleEmail(product, voice, options) {
 
 function writeValueEmail(angle, voice, product, strategy) {
   const sections = [];
+  const topic = extractTopic(angle);
 
   // 1. Hook (curiosity or bold claim)
-  sections.push(`Here's something most people get wrong about ${angle.toLowerCase()}.\n\nAnd it costs them more than they realize.`);
+  sections.push(
+    `Here's something most people get wrong about ${topic}.` +
+    `\n\nAnd it costs them more than they realize.`
+  );
 
-  // 2. Story or insight (actual value)
-  sections.push(`${angle}.\n\nLet me break it down simply.\n\nThe key insight is this: when you understand the underlying principle, everything else clicks into place. Most people skip this step. They jump straight to tactics. And that's exactly why they stay stuck.\n\nThe real shift happens when you stop looking for hacks and start building from the foundation up.`);
+  // 2. Story or insight (actual value — teach something real)
+  sections.push(
+    `Let me break it down simply.` +
+    `\n\nMost people approach ${topic} by jumping straight to tactics. They look for the shortcut, the template, the "one weird trick." And that's exactly why they stay stuck.` +
+    `\n\nThe real shift happens when you understand the principle underneath. When you see why something works — not just what to do — everything clicks into place.` +
+    `\n\nThink of it this way: tactics change every six months. Principles last decades. The people who win long-term are the ones who build from the foundation up.`
+  );
 
-  // 3. Key takeaway
-  sections.push(`Here's your one takeaway: start with the foundation, not the shortcuts. Everything else follows from there.`);
+  // 3. Key takeaway (one actionable thing)
+  sections.push(
+    `Here's your one takeaway: stop chasing shortcuts and start building from the foundation.` +
+    `\n\nNext time you're working on ${topic}, ask yourself: "Am I following a tactic or applying a principle?" That one question will change how you approach everything.`
+  );
 
-  // 4. Soft bridge to product (optional)
+  // 4. Soft bridge to product (optional, only if natural)
   if (product && strategy.cta_style !== 'soft') {
-    sections.push(`This is exactly the approach we built into ${product.name}. It's designed around this principle — not around hype.\n\nIf you want to see how it works: [LINK]`);
+    sections.push(
+      `This is exactly the approach we built into ${product.name}. It's designed around this principle — not around hype.` +
+      `\n\nIf you want to see how it works: [LINK]`
+    );
   } else if (product) {
     sections.push(`(This is also the philosophy behind ${product.name}, if you've been curious about it.)`);
   }
 
-  // 5. CTA
+  // 5. CTA (content-appropriate)
   if (!product) {
     sections.push(`Hit reply and tell me: what's the biggest thing you're working on right now? I read every response.`);
   }
 
   return sections.join('\n\n');
+}
+
+/**
+ * Extract a short topic phrase from a long angle description.
+ */
+function extractTopic(angle) {
+  let cleaned = angle
+    .replace(/^(the\s+|a\s+|an\s+|how\s+to\s+|why\s+|what\s+)/i, '')
+    .trim();
+
+  const breakPatterns = [
+    /\s+before\s+.*/i, /\s+after\s+.*/i, /\s+without\s+.*/i,
+    /\s+that\s+.*/i, /\s+which\s+.*/i, /\s+and\s+.*/i,
+    /\s+or\s+.*/i, /\s+but\s+.*/i,
+  ];
+  for (const pattern of breakPatterns) {
+    if (pattern.test(cleaned)) {
+      cleaned = cleaned.replace(pattern, '').trim();
+      break;
+    }
+  }
+
+  const words = cleaned.split(/\s+/);
+  return (words.length <= 3 ? cleaned : words.slice(0, 3).join(' ')).toLowerCase();
 }
 
 function writeStoryEmail(angle, voice, product, strategy) {
@@ -230,8 +269,10 @@ function filterBannedWords(text, bannedWords) {
   let result = text;
   for (const word of bannedWords) {
     const regex = new RegExp(`\\b${word}\\b`, 'gi');
-    result = result.replace(regex, '___').replace(/\s{2,}/g, ' ');
+    result = result.replace(regex, '___');
   }
+  // Clean up extra horizontal spaces (but preserve newlines)
+  result = result.replace(/[^\S\n]{2,}/g, ' ');
   // If any banned words were found, flag it
   if (result.includes('___')) {
     result = result.replace(/___/g, '[WORD_REMOVED]');

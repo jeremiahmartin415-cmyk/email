@@ -209,13 +209,18 @@ async function selectProductOrAngle(config, emailType, options) {
     };
   }
 
-  // Value / story / educational
+  // Value / story / educational — concrete, short topics
   const valueAngles = [
-    'building a strong foundation before scaling',
-    'the mindset shift that separates beginners from experts',
-    'common mistakes that cost more than you realize',
-    'how to think about this differently than everyone else',
-    'the one principle that changes everything',
+    'customer retention',
+    'organic growth',
+    'email list building',
+    'pricing strategy',
+    'conversion optimization',
+    'audience trust',
+    'brand positioning',
+    'content strategy',
+    'first impressions',
+    'customer feedback',
   ];
 
   // Pick an angle that supports an upcoming promo

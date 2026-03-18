@@ -106,11 +106,12 @@ export function generateSubjectLines(config, emailType, angle, product) {
 }
 
 function buildCuriosityLine(product, voice) {
+  const name = product.name.replace(/^The\s+/i, '');
   const templates = [
-    `The ${product.name} secret nobody talks about`,
+    `The ${name} secret nobody talks about`,
     `Why ${product.core_promise.split(' ').slice(0, 4).join(' ')}...`,
     `I wasn't going to share this about ${product.name}`,
-    `This changes everything about ${product.name.split(' ')[0]}`,
+    `This changes everything about ${name.split(' ')[0]}`,
   ];
   return selectByTone(templates, voice);
 }
@@ -164,53 +165,105 @@ function buildUrgencyLine(product, voice, emailType) {
 }
 
 function buildCuriosityValueLine(angle, voice) {
-  const short = angle.split(' ').slice(0, 5).join(' ');
+  const topic = extractTopic(angle);
   return selectByTone([
-    `What nobody tells you about ${short}`,
-    `The truth about ${short}`,
-    `${short}... here's the catch`,
-    `I was wrong about ${short}`,
+    `What nobody tells you about ${topic}`,
+    `The truth about ${topic}`,
+    `I was wrong about ${topic}`,
+    `There's a hidden cost to ${topic}`,
   ], voice);
 }
 
 function buildBenefitValueLine(angle, voice) {
-  const short = angle.split(' ').slice(0, 4).join(' ');
+  const topic = extractTopic(angle);
   return selectByTone([
-    `How to ${short.toLowerCase()}`,
-    `The easiest way to ${short.toLowerCase()}`,
-    `${short} in 5 minutes`,
-    `Master ${short.toLowerCase()} today`,
+    `How to get ${topic} right`,
+    `The easy way to nail ${topic}`,
+    `${capitalize(topic)} in 5 minutes`,
+    `A smarter approach to ${topic}`,
   ], voice);
 }
 
 function buildDirectValueLine(angle, voice) {
-  const short = angle.split(' ').slice(0, 5).join(' ');
+  const topic = extractTopic(angle);
   return selectByTone([
-    `${short}: a quick guide`,
-    `Everything about ${short.toLowerCase()}`,
-    `${short} explained simply`,
-    `Your guide to ${short.toLowerCase()}`,
+    `A quick guide to ${topic}`,
+    `${capitalize(topic)}, explained simply`,
+    `Your cheat sheet for ${topic}`,
+    `${capitalize(topic)}: what matters most`,
   ], voice);
 }
 
 function buildQuestionLine(angle, voice) {
-  const short = angle.split(' ').slice(0, 4).join(' ');
+  const topic = extractTopic(angle);
   return selectByTone([
-    `Are you making this ${short} mistake?`,
-    `What's your ${short.toLowerCase()} strategy?`,
-    `${short} — doing it right?`,
-    `Have you tried this with ${short.toLowerCase()}?`,
+    `Are you making this ${topic} mistake?`,
+    `What's your ${topic} strategy?`,
+    `Struggling with ${topic}?`,
+    `Is ${topic} holding you back?`,
   ], voice);
 }
 
 function buildBoldClaimLine(angle, voice) {
-  const short = angle.split(' ').slice(0, 4).join(' ');
+  const topic = extractTopic(angle);
   return selectByTone([
-    `${short} is broken. Here's the fix`,
-    `Stop doing ${short.toLowerCase()} this way`,
-    `Most people get ${short.toLowerCase()} wrong`,
-    `${short}: the approach that works`,
+    `Most people get ${topic} wrong`,
+    `Stop overcomplicating ${topic}`,
+    `${capitalize(topic)} advice is broken`,
+    `Rethink everything about ${topic}`,
   ], voice);
+}
+
+/**
+ * Extract a short, clean topic phrase from a long angle description.
+ * Smart extraction — finds the meaningful noun phrase, not just first N words.
+ */
+function extractTopic(angle) {
+  // Remove leading articles and filler words
+  let cleaned = angle
+    .replace(/^(the\s+|a\s+|an\s+|how\s+to\s+|why\s+|what\s+)/i, '')
+    .trim();
+
+  // If the phrase has a natural break, use the part before it
+  const breakPatterns = [
+    /\s+before\s+.*/i,
+    /\s+after\s+.*/i,
+    /\s+without\s+.*/i,
+    /\s+that\s+.*/i,
+    /\s+which\s+.*/i,
+    /\s+who\s+.*/i,
+    /\s+where\s+.*/i,
+    /\s+when\s+.*/i,
+    /\s+and\s+.*/i,
+    /\s+or\s+.*/i,
+    /\s+but\s+.*/i,
+  ];
+
+  for (const pattern of breakPatterns) {
+    if (pattern.test(cleaned)) {
+      cleaned = cleaned.replace(pattern, '').trim();
+      break;
+    }
+  }
+
+  // Drop filler adjectives at the start (e.g., "strong foundation" → keep, "really good foundation" → trim)
+  const words = cleaned.split(/\s+/);
+
+  // Aim for 2-3 meaningful words
+  if (words.length <= 3) return cleaned.toLowerCase();
+
+  // Try to keep noun phrases intact — take last 2-3 words (usually the noun phrase)
+  // unless the first words are more meaningful
+  if (words.length >= 4) {
+    // Check if it's "adjective noun phrase" pattern — keep 2-3 key words
+    return words.slice(0, 3).join(' ').toLowerCase();
+  }
+
+  return words.slice(0, 3).join(' ').toLowerCase();
+}
+
+function capitalize(str) {
+  return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
 function selectByTone(templates, voice) {
