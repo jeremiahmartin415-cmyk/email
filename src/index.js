@@ -41,54 +41,76 @@ async function main() {
     return;
   }
 
-  // Interactive command loop
+  // Interactive command loop — commands are queued so async handlers
+  // complete before the next command runs.
   const rl = createInterface({
     input: process.stdin,
     output: process.stdout,
     prompt: '\n📧 operator> ',
   });
 
-  rl.prompt();
+  const commandQueue = [];
+  let processing = false;
+  let stdinClosed = false;
 
-  rl.on('line', async (line) => {
-    const input = line.trim();
+  async function processQueue() {
+    if (processing) return;
+    processing = true;
 
-    if (!input) {
-      rl.prompt();
-      return;
+    while (commandQueue.length > 0) {
+      const input = commandQueue.shift();
+
+      if (!input) {
+        continue;
+      }
+
+      if (input.toLowerCase() === 'exit' || input.toLowerCase() === 'quit') {
+        console.log('\nOperator shutting down. All actions logged.\n');
+        process.exit(0);
+      }
+
+      if (input.toLowerCase() === 'help') {
+        printHelp();
+        continue;
+      }
+
+      if (input.toLowerCase() === 'status') {
+        printStatus(state);
+        continue;
+      }
+
+      try {
+        const result = await executeCommand(input, state);
+        console.log(result.response);
+        Object.assign(state, result.stateUpdates);
+      } catch (err) {
+        console.error(`Error: ${err.message}`);
+      }
     }
 
-    if (input.toLowerCase() === 'exit' || input.toLowerCase() === 'quit') {
-      console.log('\nOperator shutting down. All actions logged.\n');
-      rl.close();
-      return;
-    }
+    processing = false;
 
-    if (input.toLowerCase() === 'help') {
-      printHelp();
-      rl.prompt();
-      return;
-    }
-
-    if (input.toLowerCase() === 'status') {
-      printStatus(state);
-      rl.prompt();
-      return;
-    }
-
-    try {
-      const result = await executeCommand(input, state);
-      console.log(result.response);
-      Object.assign(state, result.stateUpdates);
-    } catch (err) {
-      console.error(`Error: ${err.message}`);
+    // If stdin was piped and is now closed, exit after all commands finish
+    if (stdinClosed) {
+      process.exit(0);
     }
 
     rl.prompt();
+  }
+
+  rl.prompt();
+
+  rl.on('line', (line) => {
+    commandQueue.push(line.trim());
+    processQueue();
   });
 
   rl.on('close', () => {
-    process.exit(0);
+    stdinClosed = true;
+    // If not currently processing, exit now. Otherwise processQueue handles it.
+    if (!processing) {
+      process.exit(0);
+    }
   });
 }
 
