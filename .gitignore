@@ -1,0 +1,4 @@
+node_modules/
+logs/*-send-log.json
+*.log
+.DS_Store

@@ -1,0 +1,73 @@
+{
+  "client_name": "Sample Client",
+  "business_type": "ecommerce",
+  "platform": "klaviyo",
+
+  "brand_voice": {
+    "tone": "Casual, confident, and conversational. Like talking to a smart friend who happens to be an expert.",
+    "sentence_length": "Short to medium. Mix of punchy one-liners and 2-sentence combos. Never academic.",
+    "preferred_words": ["real", "simple", "built for", "no fluff", "actually works"],
+    "banned_words": ["synergy", "leverage", "disrupt", "guru", "hack", "crushing it", "game-changer"],
+    "style_notes": "Write like a human. Use contractions. Start sentences with 'And' or 'But' when it feels natural. Avoid corporate speak.",
+    "reference_emails": false
+  },
+
+  "products": [
+    {
+      "name": "The Starter Kit",
+      "price": "$49",
+      "core_promise": "Get your first 1,000 customers without paid ads",
+      "primary_objection": "I've tried other courses and nothing worked",
+      "best_angle": "Organic growth strategies that compound over time"
+    },
+    {
+      "name": "Growth Accelerator",
+      "price": "$199",
+      "core_promise": "Scale from 1K to 10K customers in 90 days",
+      "primary_objection": "That sounds too fast to be real",
+      "best_angle": "Proven systems used by brands that scaled profitably"
+    },
+    {
+      "name": "VIP Coaching",
+      "price": "$997",
+      "core_promise": "Personalized strategy and weekly accountability calls",
+      "primary_objection": "I can't afford that right now",
+      "best_angle": "1-on-1 attention with someone who's done it before"
+    }
+  ],
+
+  "strategy": {
+    "value_to_promo_ratio": "3:1",
+    "max_promo_per_week": 2,
+    "cta_style": "mixed",
+    "urgency_usage": "sparingly",
+    "allowed_email_types": ["promo", "value", "story", "educational", "flash-sale", "launch", "re-engagement", "winback"]
+  },
+
+  "design": {
+    "format": "hybrid",
+    "brand_colors": {
+      "primary": "#2563EB",
+      "secondary": "#F59E0B",
+      "background": "#FFFFFF"
+    },
+    "button_style": "rounded",
+    "image_usage": "hero-image",
+    "header": "Sample Client",
+    "footer": "Sample Client Inc. | 123 Main St, Anytown USA"
+  },
+
+  "sending": {
+    "send_days": ["Mon", "Wed", "Fri"],
+    "send_times": "10:00 AM EST",
+    "segments": [
+      { "name": "all-subscribers", "description": "Full subscriber list" },
+      { "name": "engaged-30d", "description": "Opened or clicked in last 30 days" },
+      { "name": "buyers", "description": "Past purchasers" },
+      { "name": "non-buyers", "description": "Subscribers who have not purchased" },
+      { "name": "vip", "description": "High-value repeat customers" }
+    ],
+    "blackout_dates": [],
+    "frequency_cap": 4
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "email-marketing-operator",
+  "version": "1.0.0",
+  "description": "Autonomous Email Marketing Operator — creates, writes, formats, schedules, and delivers conversion-focused emails for agency clients.",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "operator": "node src/index.js"
+  },
+  "keywords": ["email", "marketing", "automation", "operator"],
+  "license": "MIT"
+}

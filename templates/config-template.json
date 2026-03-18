@@ -1,0 +1,54 @@
+{
+  "client_name": "",
+  "business_type": "",
+  "platform": "",
+
+  "brand_voice": {
+    "tone": "",
+    "sentence_length": "",
+    "preferred_words": [],
+    "banned_words": [],
+    "style_notes": "",
+    "reference_emails": false
+  },
+
+  "products": [
+    {
+      "name": "",
+      "price": "",
+      "core_promise": "",
+      "primary_objection": "",
+      "best_angle": ""
+    }
+  ],
+
+  "strategy": {
+    "value_to_promo_ratio": "3:1",
+    "max_promo_per_week": 2,
+    "cta_style": "mixed",
+    "urgency_usage": "sparingly",
+    "allowed_email_types": ["promo", "value", "story", "educational", "flash-sale", "launch", "re-engagement", "winback"]
+  },
+
+  "design": {
+    "format": "plain-text",
+    "brand_colors": {
+      "primary": "#000000",
+      "secondary": "#ffffff"
+    },
+    "button_style": "rounded",
+    "image_usage": "no-images",
+    "header": "",
+    "footer": ""
+  },
+
+  "sending": {
+    "send_days": ["Mon", "Wed", "Fri"],
+    "send_times": "10:00 AM EST",
+    "segments": [
+      { "name": "all-subscribers", "description": "Full subscriber list" }
+    ],
+    "blackout_dates": [],
+    "frequency_cap": 3
+  }
+}
