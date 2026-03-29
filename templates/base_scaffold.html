@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>{{subject_line}}</title>
+
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+
+  <style type="text/css">
+    /* ===== RESET STYLES ===== */
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    body { margin: 0; padding: 0; width: 100% !important; height: 100% !important; }
+    a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
+
+    /* ===== BRAND TYPOGRAPHY ===== */
+    .headline { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; line-height: 1.25; color: #1A1A1A; }
+    .body-text { font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: 15px; line-height: 1.6; color: #1A1A1A; }
+    .caption { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.4; color: #999999; }
+
+    /* ===== CTA BUTTON ===== */
+    .cta-button {
+      background-color: #E9FE6D;
+      color: #1A1A1A;
+      border-radius: 30px;
+      padding: 14px 32px;
+      font-weight: 600;
+      font-size: 14px;
+      font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      min-width: 200px;
+    }
+
+    /* ===== SECTION BACKGROUNDS ===== */
+    .bg-white { background-color: #FFFFFF; }
+    .bg-light { background-color: #F5F5F5; }
+    .bg-gradient-lavender { background: linear-gradient(180deg, #FFFFFF 0%, #E8D5F5 30%, #D5EDE2 70%, #FFFFFF 100%); }
+    .bg-gradient-peach { background: linear-gradient(180deg, #FFFFFF 0%, #F5E6D0 25%, #EDE5F5 75%, #FFFFFF 100%); }
+
+    /* ===== IMAGE STYLES ===== */
+    .rounded-img { border-radius: 16px; }
+    .product-img { max-width: 280px; }
+    .hero-img { max-width: 600px; width: 100%; }
+
+    /* ===== DARK MODE ===== */
+    @media (prefers-color-scheme: dark) {
+      .email-body { background-color: #1A1A1A !important; }
+      .bg-white { background-color: #1A1A1A !important; }
+      .bg-light { background-color: #2A2A2A !important; }
+      .headline { color: #FFFFFF !important; }
+      .body-text { color: #E0E0E0 !important; }
+      .caption { color: #999999 !important; }
+      .cta-button { background-color: #E9FE6D !important; color: #1A1A1A !important; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media only screen and (max-width: 480px) {
+      .container { width: 100% !important; }
+      .section-padding { padding: 32px 16px !important; }
+      .headline { font-size: 28px !important; }
+      .body-text { font-size: 17px !important; }
+      .side-by-side-img, .side-by-side-text { width: 100% !important; display: block !important; }
+      .product-grid-item { width: 100% !important; display: block !important; margin-bottom: 24px !important; }
+      .cta-button { width: 100% !important; text-align: center !important; }
+    }
+  </style>
+</head>
+
+<body style="margin: 0; padding: 0; background-color: #F5F5F5;" class="email-body">
+  <!-- Outer wrapper -->
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color: #F5F5F5;">
+    <tr>
+      <td align="center" style="padding: 24px 0;">
+
+        <!-- Container -->
+        <table role="presentation" cellpadding="0" cellspacing="0" width="600" class="container" style="max-width: 600px; width: 100%; background-color: #FFFFFF;">
+
+          <!-- ===== HEADER ===== -->
+          <tr>
+            <td align="center" style="padding: 24px;" class="bg-white">
+              <img src="{{logo_url}}" alt="{{brand_name}}" width="180" style="max-width: 180px; height: auto;">
+            </td>
+          </tr>
+
+          <!-- ===== HERO SECTION ===== -->
+          <tr>
+            <td class="section-padding bg-white" style="padding: 48px 24px; text-align: center;">
+              <h1 class="headline" style="font-size: 36px; margin: 0 0 16px 0;">
+                {{hero_headline}}
+              </h1>
+              <p class="body-text" style="margin: 0 0 24px 0; color: #666666;">
+                {{hero_subheadline}}
+              </p>
+              <a href="{{cta_url}}" class="cta-button">{{cta_text}} →</a>
+            </td>
+          </tr>
+
+          <!-- ===== CONTENT SECTIONS ===== -->
+          <!-- Repeat section blocks as needed. See section types in skills/email_design_skill.md -->
+
+          <!-- Example: Side by Side -->
+          <!--
+          <tr>
+            <td class="section-padding bg-white" style="padding: 48px 24px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td width="50%" class="side-by-side-img" style="vertical-align: top; padding-right: 12px;">
+                    <img src="{{image_url}}" alt="{{image_alt}}" class="rounded-img" style="width: 100%; height: auto; border-radius: 16px;">
+                  </td>
+                  <td width="50%" class="side-by-side-text" style="vertical-align: top; padding-left: 12px;">
+                    <h2 class="headline" style="font-size: 28px; margin: 0 0 12px 0;">{{section_headline}}</h2>
+                    <p class="body-text" style="margin: 0 0 16px 0;">{{section_body}}</p>
+                    <a href="{{cta_url}}" class="cta-button">{{cta_text}} →</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          -->
+
+          <!-- Example: Social Proof -->
+          <!--
+          <tr>
+            <td class="section-padding bg-light" style="padding: 48px 24px; text-align: center;">
+              <p style="color: #E3F98A; font-size: 24px; margin: 0 0 12px 0;">★★★★★</p>
+              <p class="body-text" style="font-style: italic; margin: 0 0 12px 0;">"{{testimonial_quote}}"</p>
+              <p class="caption" style="margin: 0;">— {{testimonial_name}}</p>
+            </td>
+          </tr>
+          -->
+
+          <!-- Example: Bundle Offer -->
+          <!--
+          <tr>
+            <td class="section-padding bg-white" style="padding: 48px 24px; text-align: center;">
+              <img src="{{product_image_url}}" alt="{{product_name}}" class="product-img rounded-img" style="width: 280px; height: auto; border-radius: 16px; margin-bottom: 16px;">
+              <h2 class="headline" style="font-size: 28px; margin: 0 0 12px 0;">{{product_name}}</h2>
+              <p class="body-text" style="margin: 0 0 8px 0;">{{product_description}}</p>
+              <p class="body-text" style="font-weight: 700; margin: 0 0 24px 0;">{{product_price}}</p>
+              <a href="{{product_url}}" class="cta-button">{{cta_text}} →</a>
+            </td>
+          </tr>
+          -->
+
+          <!-- ===== FOOTER ===== -->
+          <tr>
+            <td class="section-padding bg-white" style="padding: 32px 24px; text-align: center; border-top: 1px solid #F0F0F0;">
+              <img src="{{logo_url}}" alt="{{brand_name}}" width="120" style="max-width: 120px; height: auto; margin-bottom: 16px;">
+              <p class="caption" style="margin: 0 0 8px 0;">
+                {{company_address}}
+              </p>
+              <p class="caption" style="margin: 0;">
+                <a href="{{unsubscribe_url}}" style="color: #999999; text-decoration: underline;">Unsubscribe</a>
+                &nbsp;|&nbsp;
+                <a href="{{privacy_url}}" style="color: #999999; text-decoration: underline;">Privacy Policy</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+        <!-- /Container -->
+
+      </td>
+    </tr>
+  </table>
+  <!-- /Outer wrapper -->
+</body>
+</html>

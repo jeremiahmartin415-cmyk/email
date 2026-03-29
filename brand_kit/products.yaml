@@ -1,0 +1,52 @@
+# Product Catalog
+# Every product the agent can promote. Keep claims truthful and verifiable.
+# The agent ONLY uses facts from this file — never hallucinate claims.
+
+products:
+  - id: 1
+    name: "The Starter Kit"
+    slug: "starter-kit"
+    price: "$49"
+    url: "https://yourbrand.com/products/starter-kit"
+    core_promise: "Get your first 1,000 customers without paid ads"
+    key_claims:
+      - "Step-by-step organic growth playbook"
+      - "Used by 500+ early-stage founders"
+      - "Average ROI of 3x within 60 days"
+    primary_objection: "I've tried other courses and nothing worked"
+    objection_response: "This isn't theory — it's the exact system we used to grow from 0 to 5K customers"
+    conditions_treated: []
+    best_angle: "social_proof"
+    exclusion_segment: "starter-kit-buyers"
+
+  - id: 2
+    name: "Growth Accelerator"
+    slug: "growth-accelerator"
+    price: "$199"
+    url: "https://yourbrand.com/products/growth-accelerator"
+    core_promise: "Scale from 1K to 10K customers in 90 days"
+    key_claims:
+      - "Proven scaling framework with 12 modules"
+      - "Includes automation templates"
+      - "Weekly live Q&A sessions included"
+    primary_objection: "That sounds too fast to be real"
+    objection_response: "We show you the exact systems used by brands that scaled profitably"
+    conditions_treated: []
+    best_angle: "mechanism_reveal"
+    exclusion_segment: "growth-accelerator-buyers"
+
+  - id: 3
+    name: "VIP Coaching"
+    slug: "vip-coaching"
+    price: "$997"
+    url: "https://yourbrand.com/products/vip-coaching"
+    core_promise: "Personalized strategy and weekly accountability calls"
+    key_claims:
+      - "1-on-1 attention from someone who's done it"
+      - "Custom growth roadmap for your business"
+      - "12-week intensive program"
+    primary_objection: "I can't afford that right now"
+    objection_response: "Most clients make back their investment within the first month"
+    conditions_treated: []
+    best_angle: "transformation_story"
+    exclusion_segment: "vip-coaching-buyers"

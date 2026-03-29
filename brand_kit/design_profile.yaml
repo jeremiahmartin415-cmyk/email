@@ -1,0 +1,94 @@
+# Email Design Profile
+# Raw design system values extracted from the brand's website.
+# The skill file (skills/email_design_skill.md) references these values
+# and adds rules/constraints around them.
+
+colour_mapping:
+  primary_bg: "#FFFFFF"
+  secondary_bg: "#F5F5F5"
+  accent: "#E9FE6D"
+  text_primary: "#1A1A1A"
+  text_secondary: "#666666"
+  text_muted: "#999999"
+  cta_bg: "#E9FE6D"
+  cta_text: "#1A1A1A"
+  star_rating: "#E3F98A"
+  gradients:
+    - name: "lavender_aura"
+      css: "linear-gradient(180deg, #FFFFFF 0%, #E8D5F5 30%, #D5EDE2 70%, #FFFFFF 100%)"
+    - name: "peach_lavender"
+      css: "linear-gradient(180deg, #FFFFFF 0%, #F5E6D0 25%, #EDE5F5 75%, #FFFFFF 100%)"
+    - name: "soft_blue"
+      css: "linear-gradient(180deg, #FFFFFF 0%, #D5E5F5 40%, #E5F0FF 80%, #FFFFFF 100%)"
+
+typography:
+  headline_font: "Georgia, 'Times New Roman', serif"
+  body_font: "'Poppins', 'Helvetica Neue', Arial, sans-serif"
+  headline_sizes:
+    hero: "36px"
+    section: "28px"
+    sub: "20px"
+  body_size: "15px"
+  caption_size: "12px"
+  line_heights:
+    headline: "1.25"
+    body: "1.6"
+  font_weights:
+    headline: "700"
+    body: "400"
+    caption: "400"
+    cta: "600"
+
+cta_styling:
+  bg_colour: "#E9FE6D"
+  text_colour: "#1A1A1A"
+  border_radius: "30px"
+  padding: "14px 32px"
+  font_weight: "600"
+  font_size: "14px"
+  font_family: "'Poppins', 'Helvetica Neue', Arial, sans-serif"
+  arrow: true  # Append → after CTA text
+  hover_bg: "#D4E85C"
+
+spacing:
+  section_padding: "48px 24px"
+  content_max_width: "600px"
+  between_elements: "16px"
+  between_sections: "0px"
+  content_padding: "0 24px"
+
+section_rhythm:
+  min_sections: 6
+  max_sections: 10
+  default_sections: 8
+  min_variety: 4  # Must use at least this many different section types
+  available_types:
+    - hero
+    - image_only
+    - benefit_feature
+    - social_proof
+    - product_grid
+    - text_over_image
+    - bundle_offer
+    - side_by_side
+    - testimonial
+
+images:
+  border_radius: "16px"
+  product_max_width: "280px"
+  hero_max_width: "600px"
+  lifestyle_aspect_ratio: "16:9"
+  product_aspect_ratio: "1:1"
+
+dark_mode:
+  enabled: true
+  bg_fallback: "#1A1A1A"
+  text_fallback: "#FFFFFF"
+  cta_bg_fallback: "#E9FE6D"
+  cta_text_fallback: "#1A1A1A"
+
+responsive:
+  mobile_breakpoint: "480px"
+  mobile_font_bump: "2px"
+  mobile_stack_side_by_side: true
+  min_cta_tap_target: "44px"

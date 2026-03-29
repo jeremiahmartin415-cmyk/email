@@ -1,0 +1,77 @@
+# Brand Assets
+# All image URLs (hosted on your CDN), brand colours, fonts.
+# Never use raw source URLs in templates — only CDN URLs listed here.
+
+# Replace these placeholder URLs with your actual CDN-hosted image URLs
+images:
+  logo:
+    url: "https://cdn.yourbrand.com/images/logo.png"
+    alt: "Brand Logo"
+    width: 180
+    height: 60
+
+  hero_images:
+    - id: "hero_lifestyle_1"
+      url: "https://cdn.yourbrand.com/images/hero-lifestyle-1.jpg"
+      alt: "Lifestyle hero image"
+      width: 600
+      height: 400
+
+    - id: "hero_product_1"
+      url: "https://cdn.yourbrand.com/images/hero-product-1.jpg"
+      alt: "Product hero image"
+      width: 600
+      height: 400
+
+  product_images:
+    starter_kit:
+      url: "https://cdn.yourbrand.com/images/products/starter-kit.jpg"
+      alt: "The Starter Kit"
+      width: 280
+      height: 280
+
+    growth_accelerator:
+      url: "https://cdn.yourbrand.com/images/products/growth-accelerator.jpg"
+      alt: "Growth Accelerator"
+      width: 280
+      height: 280
+
+    vip_coaching:
+      url: "https://cdn.yourbrand.com/images/products/vip-coaching.jpg"
+      alt: "VIP Coaching"
+      width: 280
+      height: 280
+
+  social_proof:
+    - id: "testimonial_avatar_1"
+      url: "https://cdn.yourbrand.com/images/testimonials/avatar-1.jpg"
+      alt: "Customer testimonial"
+      width: 64
+      height: 64
+
+colours:
+  primary: "#2563EB"
+  secondary: "#F59E0B"
+  accent: "#E9FE6D"
+  background: "#FFFFFF"
+  text_primary: "#1A1A1A"
+  text_secondary: "#666666"
+  text_muted: "#999999"
+  cta_bg: "#2563EB"
+  cta_text: "#FFFFFF"
+
+fonts:
+  headline: "Georgia, 'Times New Roman', serif"
+  body: "'Helvetica Neue', Arial, sans-serif"
+  caption: "Arial, sans-serif"
+
+social_links:
+  instagram: "https://instagram.com/yourbrand"
+  twitter: "https://twitter.com/yourbrand"
+  facebook: "https://facebook.com/yourbrand"
+  website: "https://yourbrand.com"
+
+compliance:
+  unsubscribe_text: "Unsubscribe"
+  company_address: "Your Brand Inc. | 123 Main St, Anytown USA 12345"
+  privacy_policy_url: "https://yourbrand.com/privacy"

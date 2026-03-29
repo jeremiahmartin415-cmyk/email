@@ -1,0 +1,93 @@
+# Marketing Angles
+# Each angle has a distinct emotional hook. The rotation system cycles through
+# them so no subscriber sees the same angle twice in a week.
+# Build 6-8 angles minimum.
+
+angles:
+  - id: 1
+    name: "social_proof"
+    hook: "Join X,000+ people who already..."
+    enemy: "Skepticism / distrust of new solutions"
+    mechanism: "Social validation + real results"
+    proof: "Customer story or stat"
+    cooldown_days: 7
+    best_for:
+      - promo
+      - flash-sale
+
+  - id: 2
+    name: "mechanism_reveal"
+    hook: "Here's WHY [product] works when others don't"
+    enemy: "Products that mask symptoms"
+    mechanism: "Explain the science simply"
+    proof: "Clinical data or expert quote"
+    cooldown_days: 7
+    best_for:
+      - promo
+      - educational
+
+  - id: 3
+    name: "enemy_common"
+    hook: "The real reason [problem] keeps coming back"
+    enemy: "The conventional approach that fails"
+    mechanism: "Reframe the problem, position product as the fix"
+    proof: "Before/after or comparison data"
+    cooldown_days: 7
+    best_for:
+      - promo
+      - value
+
+  - id: 4
+    name: "transformation_story"
+    hook: "From [bad state] to [good state] in [timeframe]"
+    enemy: "Feeling stuck or hopeless"
+    mechanism: "Narrative arc with relatable protagonist"
+    proof: "Real customer journey with specifics"
+    cooldown_days: 7
+    best_for:
+      - story
+      - promo
+
+  - id: 5
+    name: "urgency_scarcity"
+    hook: "Only [X] left / Ends [date]"
+    enemy: "Procrastination / decision paralysis"
+    mechanism: "Real deadline or limited inventory"
+    proof: "Specific numbers, not vague 'limited time'"
+    cooldown_days: 10
+    best_for:
+      - flash-sale
+      - promo
+
+  - id: 6
+    name: "education_value"
+    hook: "The [X] mistake most people make with [topic]"
+    enemy: "Misinformation or outdated advice"
+    mechanism: "Teach something genuinely useful, soft bridge to product"
+    proof: "Data, research, or expert insight"
+    cooldown_days: 5
+    best_for:
+      - value
+      - educational
+
+  - id: 7
+    name: "authority_expert"
+    hook: "What [X] years of research taught us about [topic]"
+    enemy: "Unqualified advice from non-experts"
+    mechanism: "Credential-backed insight that builds trust"
+    proof: "Published research, professional experience"
+    cooldown_days: 7
+    best_for:
+      - educational
+      - value
+
+  - id: 8
+    name: "objection_buster"
+    hook: "I used to think [common objection] too..."
+    enemy: "The objection itself"
+    mechanism: "Acknowledge, reframe, provide counter-evidence"
+    proof: "Testimonial from someone who had the same objection"
+    cooldown_days: 7
+    best_for:
+      - promo
+      - re-engagement

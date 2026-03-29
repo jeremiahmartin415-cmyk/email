@@ -2,3 +2,37 @@ node_modules/
 logs/*-send-log.json
 *.log
 .DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Environment / secrets
+.env
+config/.env
+
+# IDE
+.vscode/
+.idea/
+
+# Build outputs
+dist/
+build/
+dashboard/frontend/dist/
+
+# Draft outputs (generated files)
+outputs/drafts/*.txt
+outputs/drafts/*.html
+outputs/campaign_archive.json
+outputs/strategy_memo.json
+outputs/creative_ledger.json
+
+# Keep the directories
+!outputs/drafts/.gitkeep
+!logs/.gitkeep
+!configs/.gitkeep
